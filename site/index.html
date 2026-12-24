@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiwis, galletas como en casa</title>
+<meta name="description" content="Galletas con chocochip, hechas como en casa. Pide las tuyas en La Molina, Lima.">
+<meta name="theme-color" content="#FFDCE8">
+<meta property="og:title" content="Wiwis, galletas como en casa">
+<meta property="og:description" content="Galletas con chocochip, hechas como en casa. Pide las tuyas en La Molina, Lima.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#pedido">Ir al pedido</a>
+
+<header>
+  <a href="#inicio" class="logo"><img src="img/logo-horizontal.svg" alt="Wiwis" width="1210" height="400"></a>
+  <nav aria-label="Principal">
+    <a href="#galleta">La galleta</a>
+    <a href="#pedido" class="btn small">Pedir</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="intro">
+      <h1>Galletas como en&nbsp;casa</h1>
+      <p>Con chocochip y hechas con cariño en La Molina, Lima.</p>
+      <a href="#pedido" class="btn">Pedir galletas</a>
+    </div>
+
+    <div class="house">
+      <svg viewBox="28 -14 344 374" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="bites" maskUnits="userSpaceOnUse" x="90" y="110" width="220" height="220">
+            <rect x="90" y="110" width="220" height="220" fill="#fff"/>
+            <g id="bite-marks" fill="#000"></g>
+          </mask>
+          <path id="chip" d="M0-1C.32-.95 1-.12 1 .33C1 .82.52.92 0 .92S-1 .82-1 .33C-1-.12-.32-.95 0-1Z" fill="#4A211D"/>
+        </defs>
+        <g class="steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+          <path d="M288 34c-9-9 9-17 0-28"/>
+          <path d="M307 34c-9-9 9-17 0-28"/>
+        </g>
+        <path fill="#E8447F" d="M181.5 44.5A30 30 0 0 1 218.5 44.4L262.3 78.6A6 6 0 0 0 272 73.9V59A13 13 0 0 1 285 46H309A13 13 0 0 1 322 59V122.4A6 6 0 0 0 324.3 127.1L353.1 149.8A34 34 0 0 1 366 176.5V362H34V176.6A34 34 0 0 1 47 149.8Z"/>
+        <g id="crumbs" fill="#E9B077"></g>
+        <g mask="url(#bites)">
+          <path fill="#E9B077" d="M295.5 199.9A98 98 0 1 1 214.5 125.1A26.5 26.5 0 0 0 254.9 154.2A32.3 32.3 0 0 0 295.5 199.9Z"/>
+          <use href="#chip" transform="translate(160.8 180.8) rotate(-18) scale(16.66)"/>
+          <use href="#chip" transform="translate(209.8 210.2) rotate(14) scale(18.62)"/>
+          <use href="#chip" transform="translate(149 241.6) rotate(-30) scale(14.7)"/>
+          <use href="#chip" transform="translate(194.1 273) rotate(8) scale(17.64)"/>
+          <use href="#chip" transform="translate(249 255.3) rotate(28) scale(15.68)"/>
+        </g>
+      </svg>
+      <button type="button" id="bite"><span id="bite-label">Dale un mordisco</span></button>
+    </div>
+  </section>
+
+  <section class="cookie" id="galleta">
+    <div>
+      <h2>Empezamos con una sola galleta: la de chocochip</h2>
+      <dl>
+        <div><dt>Precio</dt><dd data-config="precio"></dd></div>
+        <div><dt>Presentación</dt><dd data-config="presentacion"></dd></div>
+        <div><dt>Dónde</dt><dd>La Molina, Lima</dd></div>
+      </dl>
+    </div>
+    <figure id="photo"><p>Foto de las galletas</p><span class="pending">Pendiente</span></figure>
+  </section>
+
+  <section class="order" id="pedido">
+    <h2>Arma tu pedido</h2>
+    <form id="order-form">
+      <label for="name">Tu nombre</label>
+      <input id="name" name="name" autocomplete="given-name" maxlength="60" required>
+
+      <label for="quantity">¿Cuántas galletas quieres?</label>
+      <div class="stepper">
+        <button type="button" id="less" aria-label="Quitar una galleta">−</button>
+        <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="500" value="6" required>
+        <button type="button" id="more" aria-label="Agregar una galleta">+</button>
+      </div>
+
+      <label for="date">¿Para qué día?</label>
+      <input id="date" name="date" type="date" required>
+
+      <label for="note">¿Algo más? <small>Opcional</small></label>
+      <textarea id="note" name="note" rows="2" maxlength="300"></textarea>
+    </form>
+
+    <div class="message">
+      <p id="message-title">Este mensaje nos llegará por WhatsApp</p>
+      <output id="message" form="order-form" aria-labelledby="message-title"></output>
+      <button type="submit" form="order-form" class="btn" id="send">Enviar por WhatsApp</button>
+      <p class="hint" id="send-hint">Se abrirá WhatsApp con el mensaje listo. Te confirmamos el pedido por ahí.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="img/logo-blanco-para-fondo-rosado.svg" alt="Wiwis, como en casa" width="800" height="800" loading="lazy">
+  <p>Galletas con chocochip<br>La Molina, Lima, Perú</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
