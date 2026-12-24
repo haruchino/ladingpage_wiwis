@@ -1,0 +1,39 @@
+---
+import { ocasionesConProductos, productosVisibles } from '../lib/catalogo.ts';
+import Dibujo from './Dibujo.astro';
+---
+<section class="franja" id="momentos">
+  <h2>¿Para qué momento son?</h2>
+  <ul>
+    {ocasionesConProductos.map((o) => {
+      const total = productosVisibles.filter((p) => p.ocasiones.includes(o.id)).length;
+      return (
+        <li>
+          <a href={`/ocasiones/${o.id}/`}>
+            <span class="dibujo"><Dibujo id={o.dibujo} /></span>
+            <strong>{o.nombre}</strong>
+            <span>{total} {total === 1 ? 'opción' : 'opciones'}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  section { background: var(--color-primario); }
+  h2 { color: #fff; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: clamp(14px, 1.6vw, 24px); margin-top: clamp(28px, 3.4vw, 48px); }
+  a { display: grid; height: 100%; padding: 18px 20px 22px; border-radius: var(--radio-l); background: #fff; text-decoration: none; transition: background .15s; }
+  a:hover { background: var(--color-fondo); }
+  a:hover strong { text-decoration: underline; }
+  a:focus-visible { outline-color: #fff; }
+  .dibujo { margin-bottom: 14px; }
+  .dibujo :global(svg) { width: 100%; }
+  strong { font-size: 1.3rem; line-height: 1.2; }
+  @media (max-width: 560px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    a { padding: 12px 14px 16px; border-radius: 24px; }
+    strong { font-size: 1.1rem; }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import { sitio } from '../data/sitio.ts';
+import { productosVisibles, zonasVisibles } from '../lib/catalogo.ts';
+import Pendiente from './Pendiente.astro';
+---
+<section class="franja" id="pedido">
+  <h2>Arma tu pedido</h2>
+  <div class="dos">
+    <form id="form-pedido" class="campos" data-whatsapp={sitio.whatsapp}>
+      <div>
+        <label for="ped-producto">¿Qué quieres pedir?</label>
+        <select id="ped-producto" name="producto">
+          {productosVisibles.map((p) => <option value={p.id}>{p.nombre}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="ped-cantidad">Cantidad</label>
+        <div class="cantidad">
+          <button type="button" data-paso="-1" aria-label="Quitar uno">−</button>
+          <input id="ped-cantidad" name="cantidad" type="number" inputmode="numeric" min="1" max="500" value="1" required />
+          <button type="button" data-paso="1" aria-label="Agregar uno">+</button>
+        </div>
+      </div>
+      <div class="par">
+        <div>
+          <label for="ped-fecha">¿Para qué día?</label>
+          <input id="ped-fecha" name="fecha" type="date" required />
+        </div>
+        <div>
+          <label for="ped-zona">Distrito</label>
+          <select id="ped-zona" name="zona">{zonasVisibles.map((z) => <option>{z.nombre}</option>)}</select>
+        </div>
+      </div>
+      <div>
+        <label for="ped-nombre">Tu nombre</label>
+        <input id="ped-nombre" name="nombre" autocomplete="given-name" maxlength="60" required />
+      </div>
+      <div>
+        <label for="ped-nota">¿Algo más? <small>Opcional</small></label>
+        <textarea id="ped-nota" name="nota" rows="2" maxlength="300"></textarea>
+      </div>
+    </form>
+    <div class="mensaje">
+      <strong id="titulo-mensaje">Este mensaje nos llegará por WhatsApp</strong>
+      <output form="form-pedido" id="vista-pedido" aria-labelledby="titulo-mensaje">Hola, Wiwis.</output>
+      <button type="submit" form="form-pedido" class="boton" disabled={!sitio.whatsapp}>Enviar por WhatsApp</button>
+      <p class="nota">
+        {sitio.whatsapp
+          ? 'Se abrirá WhatsApp con el mensaje listo. Ahí te confirmamos precio y entrega.'
+          : <Pendiente texto="Pendiente: número de WhatsApp" />}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/pedido.ts"></script>
+
+<style>
+  section { background: var(--color-superficie); }
+  .dos { margin-top: clamp(26px, 3vw, 44px); }
+  .par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 20px; }
+  .cantidad { display: flex; gap: 10px; }
+  .cantidad input { width: 96px; text-align: center; font-weight: 600; appearance: textfield; }
+  .cantidad input::-webkit-inner-spin-button { appearance: none; }
+  .cantidad button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--color-fondo); color: inherit; font: 600 1.6rem/1 var(--font-cuerpo); cursor: pointer; }
+  .cantidad button:hover { background: var(--color-acento); }
+</style>

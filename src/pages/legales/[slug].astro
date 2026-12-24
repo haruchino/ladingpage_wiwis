@@ -1,0 +1,21 @@
+---
+import Pendiente from '../../components/Pendiente.astro';
+import Base from '../../layouts/Base.astro';
+import { legalesVisibles } from '../../lib/catalogo.ts';
+
+export const getStaticPaths = () => legalesVisibles.map((l) => ({ params: { slug: l.slug }, props: l }));
+const { titulo, parrafos, confirmado } = Astro.props;
+---
+<Base titulo={`${titulo} | Wiwis`}>
+  <article class="franja">
+    <h1>{titulo}</h1>
+    {!confirmado && <Pendiente texto="Texto por revisar" />}
+    {parrafos.map((p) => <p>{p}</p>)}
+  </article>
+</Base>
+
+<style>
+  article { background: #fff; }
+  h1 { margin-bottom: 20px; font-size: clamp(2.4rem, 5vw, 4rem); }
+  p { max-width: 66ch; margin-top: 18px; }
+</style>

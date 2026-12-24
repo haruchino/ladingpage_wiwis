@@ -1,0 +1,51 @@
+---
+import logo from '../assets/marca/logo-blanco-para-fondo-rosado.svg?url';
+import { sitio } from '../data/sitio.ts';
+import { categoriasConProductos, legalesVisibles, ocasionesConProductos } from '../lib/catalogo.ts';
+import Pendiente from './Pendiente.astro';
+---
+<footer class="franja">
+  <img src={logo} alt="Wiwis, como en casa" width="800" height="800" loading="lazy" />
+  <nav aria-label="Catálogo">
+    <h2>Catálogo</h2>
+    <ul>
+      {categoriasConProductos.map((c) => <li><a href={`/categorias/${c.id}/`}>{c.nombre}</a></li>)}
+      {ocasionesConProductos.map((o) => <li><a href={`/ocasiones/${o.id}/`}>{o.nombre}</a></li>)}
+    </ul>
+  </nav>
+  <nav aria-label="Wiwis">
+    <h2>Wiwis</h2>
+    <ul>
+      <li><a href="/#por-que">Por qué Wiwis</a></li>
+      <li><a href="/#pedido">Hacer un pedido</a></li>
+      <li><a href="/#tiendas">Para tiendas</a></li>
+      {legalesVisibles.map((l) => <li><a href={`/legales/${l.slug}/`}>{l.titulo}</a></li>)}
+    </ul>
+  </nav>
+  {(sitio.newsletter || sitio.borrador) && (
+    <form action={sitio.newsletter?.accion} method="post">
+      <h2>Novedades</h2>
+      <label for="pie-correo">Te escribimos cuando haya un producto nuevo</label>
+      <input id="pie-correo" type="email" name={sitio.newsletter?.campo ?? 'correo'} autocomplete="email" placeholder="Tu correo" required />
+      <button type="submit" class="boton chico" disabled={!sitio.newsletter}>Suscribirme</button>
+      {!sitio.newsletter && <Pendiente texto="Pendiente: servicio de correo" />}
+    </form>
+  )}
+  <p>© {new Date().getFullYear()} {sitio.nombre}. La Molina, Lima, Perú.</p>
+</footer>
+
+<style>
+  footer { display: grid; grid-template-columns: 170px 1fr 1fr 1.5fr; gap: 36px clamp(24px, 4vw, 64px); background: var(--color-secundario); color: #fff; }
+  footer :focus-visible { outline-color: #fff; }
+  h2 { margin-bottom: 8px; font-size: 1.35rem; }
+  li a { display: inline-flex; align-items: center; min-height: 36px; }
+  li a:not(:hover) { text-decoration: none; }
+  form { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 10px 14px; }
+  form h2, form label { width: 100%; margin: 0; }
+  form label { font-weight: 400; }
+  form input { color: var(--color-texto); }
+  form .boton { border-color: #fff; background: #fff; color: var(--color-secundario); }
+  form .boton:disabled { background: transparent; color: #fff; }
+  p { grid-column: 1 / -1; }
+  @media (max-width: 980px) { footer { grid-template-columns: 1fr 1fr; } img { grid-column: 1 / -1; width: 150px; } form { grid-column: 1 / -1; } }
+</style>

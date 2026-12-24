@@ -1,0 +1,18 @@
+---
+import Catalogo from '../components/Catalogo.astro';
+import Momentos from '../components/Momentos.astro';
+import Pedido from '../components/Pedido.astro';
+import PorQue from '../components/PorQue.astro';
+import Portada from '../components/Portada.astro';
+import Tiendas from '../components/Tiendas.astro';
+import { sitio } from '../data/sitio.ts';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo={`${sitio.nombre} | ${sitio.eslogan}`}>
+  <Portada />
+  <Momentos />
+  <Catalogo />
+  <PorQue />
+  <Pedido />
+  <Tiendas />
+</Base>

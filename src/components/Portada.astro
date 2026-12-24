@@ -1,0 +1,78 @@
+---
+import OpcionesFiltro from './OpcionesFiltro.astro';
+---
+<section class="portada" id="inicio">
+  <div class="texto">
+    <h1>Galletas como en&nbsp;casa</h1>
+    <p>Con chocochip y hechas por nosotros en La Molina, Lima.</p>
+    <div class="acciones">
+      <a href="#pedido" class="boton">Pedir galletas</a>
+      <a href="#catalogo" class="boton claro">Ver el catálogo</a>
+    </div>
+  </div>
+
+  <div class="casa">
+    <svg viewBox="28 -14 344 354" width="344" height="354" aria-hidden="true">
+      <defs>
+        <mask id="mordiscos" maskUnits="userSpaceOnUse" x="90" y="110" width="220" height="220">
+          <rect x="90" y="110" width="220" height="220" fill="#fff" />
+          <g id="marcas" fill="#000"></g>
+        </mask>
+      </defs>
+      <g class="vapor" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+        <path d="M288 34c-9-9 9-17 0-28" />
+        <path d="M307 34c-9-9 9-17 0-28" />
+      </g>
+      <path fill="#E8447F" d="M181.5 44.5A30 30 0 0 1 218.5 44.4L262.3 78.6A6 6 0 0 0 272 73.9V59A13 13 0 0 1 285 46H309A13 13 0 0 1 322 59V122.4A6 6 0 0 0 324.3 127.1L353.1 149.8A34 34 0 0 1 366 176.5V342H34V176.6A34 34 0 0 1 47 149.8Z" />
+      <g id="migas" fill="#E9B077"></g>
+      <g mask="url(#mordiscos)"><use href="#galleta-mordida" x="102" y="124" width="196" height="196" /></g>
+    </svg>
+    <button type="button" id="morder"><span>Dale un mordisco</span></button>
+  </div>
+
+  <form action="/#catalogo" method="get" role="search" aria-label="Buscar en el catálogo" data-filtros>
+    <div>
+      <label for="por-q">¿Qué buscas?</label>
+      <input id="por-q" type="search" name="q" placeholder="Caja, regalo, mini" autocomplete="off" />
+    </div>
+    <OpcionesFiltro prefijo="por" campos={['categoria', 'ocasion', 'zona', 'disponibilidad']} />
+    <button type="submit" class="boton">Buscar</button>
+  </form>
+</section>
+
+<script src="../scripts/mordisco.ts"></script>
+
+<style>
+  .portada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4vw; padding: 0 var(--margen); background: linear-gradient(var(--color-fondo) calc(100% - 84px), var(--color-primario) 0); }
+  .texto { align-self: center; padding: 20px 0 48px; }
+  h1 { font-size: clamp(2.9rem, 6.8vw, 6rem); }
+  .texto p { max-width: 26ch; margin: 20px 0 28px; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.35; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .casa { position: relative; align-self: end; justify-self: center; width: min(100%, max(340px, calc((100vh - 230px) * .97))); }
+  .casa svg { width: 100%; }
+  #morder { position: absolute; left: 21.5%; top: 39%; width: 57%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #morder:focus-visible { outline-color: #fff; }
+  #morder span { position: absolute; left: 50%; bottom: 2%; translate: -50% 0; padding: 9px 18px; border-radius: 999px; background: #fff; font: 600 1rem/1.2 var(--font-cuerpo); white-space: nowrap; }
+
+  form { grid-column: 1 / -1; position: relative; display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 22px clamp(18px, 2vw, 28px) 24px; border-radius: var(--radio-l); background: var(--color-superficie); }
+
+  form > :global(div) { flex: 1 1 150px; }
+  form > :first-child { flex-grow: 1.6; }
+
+  @media (max-width: 800px) {
+    .portada { grid-template-columns: minmax(0, 1fr); background: linear-gradient(var(--color-fondo) calc(100% - 200px), var(--color-primario) 0); }
+    .texto { padding: 18px 0 0; }
+    .texto p { margin: 14px 0 20px; }
+    .casa { width: min(100%, 400px); }
+    form > :global(div) { flex-basis: 130px; }
+    form > :first-child, form > .boton { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vapor path { animation: vapor 3.5s ease-in-out infinite; }
+    .vapor path + path { animation-delay: -1.7s; }
+    :global(.miga) { animation: caer .5s ease-in both; }
+  }
+  @keyframes vapor { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+  @keyframes -global-caer { from { transform: translateY(-70px); } }
+</style>

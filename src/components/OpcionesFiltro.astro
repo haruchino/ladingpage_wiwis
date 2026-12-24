@@ -1,0 +1,30 @@
+---
+import { DISPONIBILIDAD, categoriasConProductos, ocasionesConProductos, zonasVisibles } from '../lib/catalogo.ts';
+
+interface Props {
+  prefijo: string;
+  campos: ('categoria' | 'ocasion' | 'zona' | 'disponibilidad')[];
+}
+const { prefijo, campos } = Astro.props;
+
+const definiciones = {
+  categoria: { rotulo: 'Producto', todas: 'Todos', opciones: categoriasConProductos.map((c) => [c.id, c.nombre]) },
+  ocasion: { rotulo: 'Momento', todas: 'Cualquiera', opciones: ocasionesConProductos.map((o) => [o.id, o.nombre]) },
+  zona: { rotulo: 'Distrito', todas: 'Todos', opciones: zonasVisibles.map((z) => [z.id, z.nombre]) },
+  disponibilidad: {
+    rotulo: 'Disponibilidad', todas: 'Cualquiera',
+    opciones: [['hoy', DISPONIBILIDAD.hoy], ['encargo', DISPONIBILIDAD.encargo]],
+  },
+};
+// Con una sola categoría el filtro no ayuda: aparece al sumar la segunda.
+const activos = campos.filter((campo) => campo !== 'categoria' || categoriasConProductos.length > 1);
+---
+{activos.map((campo) => (
+  <div>
+    <label for={`${prefijo}-${campo}`}>{definiciones[campo].rotulo}</label>
+    <select id={`${prefijo}-${campo}`} name={campo}>
+      <option value="">{definiciones[campo].todas}</option>
+      {definiciones[campo].opciones.map(([valor, nombre]) => <option value={valor}>{nombre}</option>)}
+    </select>
+  </div>
+))}

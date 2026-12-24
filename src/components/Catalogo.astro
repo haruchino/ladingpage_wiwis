@@ -1,0 +1,53 @@
+---
+import { sitio } from '../data/sitio.ts';
+import { ocasionesConProductos, productosVisibles } from '../lib/catalogo.ts';
+import OpcionesFiltro from './OpcionesFiltro.astro';
+import Pendiente from './Pendiente.astro';
+import Tarjeta from './Tarjeta.astro';
+---
+<section class="franja" id="catalogo" tabindex="-1">
+  <div class="titulo">
+    <h2>Elige tus galletas</h2>
+    {sitio.horario
+      ? <p data-horario={JSON.stringify(sitio.horario)}></p>
+      : sitio.borrador && <Pendiente texto="Pendiente: horario de atención" />}
+  </div>
+
+  <form data-filtros data-inmediato aria-label="Filtrar el catálogo">
+    <fieldset>
+      <legend class="solo-lector">Momento</legend>
+      <label><input type="radio" name="ocasion" value="" checked /><span>Todas</span></label>
+      {ocasionesConProductos.map((o) => <label><input type="radio" name="ocasion" value={o.id} /><span>{o.nombre}</span></label>)}
+    </fieldset>
+    <div class="selectores"><OpcionesFiltro prefijo="cat" campos={['categoria', 'zona', 'disponibilidad']} /></div>
+  </form>
+
+  <p class="resultado">
+    <span id="total" role="status">{productosVisibles.length} {productosVisibles.length === 1 ? 'opción' : 'opciones'}</span>
+    <button type="button" id="limpiar" hidden>Quitar filtros</button>
+  </p>
+  <div class="rejilla">{productosVisibles.map((producto) => <Tarjeta producto={producto} />)}</div>
+  <p id="vacio" hidden>No hay galletas con esos filtros. Quita alguno o escríbenos lo que buscas en el pedido.</p>
+</section>
+
+<script src="../scripts/catalogo.ts"></script>
+
+<style>
+  section { background: var(--color-superficie); }
+  section:focus { outline: none; }
+  .titulo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+  form { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 32px; margin-top: 28px; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px; }
+  fieldset label { margin: 0; font-weight: 500; }
+  fieldset input { position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0; }
+  fieldset span { display: flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; background: var(--color-fondo); cursor: pointer; }
+  fieldset span:hover { background: var(--color-acento); }
+  fieldset input:checked + span { background: var(--color-texto); color: #fff; }
+  fieldset input:focus-visible + span { outline: 3px solid var(--color-primario); outline-offset: 3px; }
+  .selectores { display: flex; gap: 14px; }
+  .selectores > :global(div) { flex: 1 1 180px; }
+  .resultado { display: flex; align-items: center; gap: 18px; min-height: 44px; margin: 22px 0 18px; font-weight: 600; }
+  #limpiar { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-secundario); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  #vacio { padding: 28px; border-radius: var(--radio-l); background: var(--color-fondo); }
+  @media (max-width: 560px) { .selectores { width: 100%; } }
+</style>

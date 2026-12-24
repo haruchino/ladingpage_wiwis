@@ -1,0 +1,16 @@
+:root {
+  --color-primario: #E8447F;   /* rosado Wiwis: texto blanco solo desde 24px */
+  --color-secundario: #B8265C; /* rosado horno: botones y pie */
+  --color-fondo: #FFDCE8;      /* rosado glaseado */
+  --color-superficie: #FFFFFF;
+  --color-texto: #4A211D;      /* chocolate */
+  --color-acento: #E9B077;     /* galleta */
+
+  --font-display: Caprasimo, Georgia, serif;
+  --font-cuerpo: Outfit, system-ui, sans-serif;
+
+  --radio-s: 14px;
+  --radio-l: 32px;
+  --margen: max(5vw, 20px, (100vw - 1320px) / 2);
+  --franja: clamp(56px, 7vw, 104px);
+}

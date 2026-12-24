@@ -1,0 +1,24 @@
+---
+// Galleta del logo, dibujada una vez por página. Los demás dibujos la reutilizan con <use>.
+const chispas = [
+  [160.8, 180.8, -18, 16.66], [209.8, 210.2, 14, 18.62], [149, 241.6, -30, 14.7],
+  [194.1, 273, 8, 17.64], [249, 255.3, 28, 15.68],
+];
+---
+<svg width="0" height="0" class="simbolos" aria-hidden="true">
+  <defs>
+    <path id="chispa" d="M0-1C.32-.95 1-.12 1 .33C1 .82.52.92 0 .92S-1 .82-1 .33C-1-.12-.32-.95 0-1Z" fill="#4A211D" />
+    <g id="chispas">
+      {chispas.map(([x, y, giro, tam]) => <use href="#chispa" transform={`translate(${x} ${y}) rotate(${giro}) scale(${tam})`} />)}
+    </g>
+    <symbol id="galleta" viewBox="102 124 196 196">
+      <circle cx="200" cy="222" r="98" fill="#E9B077" />
+      <use href="#chispas" />
+      <use href="#chispa" transform="translate(236 168) rotate(-10) scale(15)" />
+    </symbol>
+    <symbol id="galleta-mordida" viewBox="102 124 196 196">
+      <path fill="#E9B077" d="M295.5 199.9A98 98 0 1 1 214.5 125.1A26.5 26.5 0 0 0 254.9 154.2A32.3 32.3 0 0 0 295.5 199.9Z" />
+      <use href="#chispas" />
+    </symbol>
+  </defs>
+</svg>

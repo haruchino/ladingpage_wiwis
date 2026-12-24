@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import fuenteDisplay from '../assets/fuentes/caprasimo-latin-400-normal.woff2?url';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import Simbolos from '../components/Simbolos.astro';
+import { sitio } from '../data/sitio.ts';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  indexar?: boolean;
+}
+const { titulo, descripcion = sitio.descripcion, indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL('/og.png', Astro.site);
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  name: sitio.nombre,
+  description: sitio.descripcion,
+  url: new URL('/', Astro.site),
+  image: imagen,
+  areaServed: 'La Molina, Lima, Perú',
+  ...(sitio.whatsapp && { telephone: `+${sitio.whatsapp}` }),
+};
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {(sitio.borrador || !indexar) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#FFDCE8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icono.png" />
+    <link rel="preload" href={fuenteDisplay} as="font" type="font/woff2" crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(negocio)} />
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Ir al contenido</a>
+    <Simbolos />
+    {sitio.borrador && <aside class="borrador" aria-label="Aviso">Borrador: lo marcado con línea punteada es un ejemplo o falta completarlo.</aside>}
+    <Cabecera />
+    <main id="contenido"><slot /></main>
+    <Pie />
+  </body>
+</html>
+
+<style>
+  .borrador { padding: 8px var(--margen); background: var(--color-texto); color: #fff; font-size: .9375rem; text-align: center; }
+</style>

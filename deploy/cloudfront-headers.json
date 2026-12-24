@@ -1,0 +1,39 @@
+{
+  "cacheControlEnS3": {
+    "assets/*": "public, max-age=31536000, immutable",
+    "*.html, robots.txt, sitemap.xml": "no-cache",
+    "icono.svg, icono.png, og.png": "public, max-age=86400"
+  },
+  "comportamientos": [
+    {
+      "patron": "/assets/*",
+      "cachePolicy": "Managed-CachingOptimized",
+      "comprimir": true,
+      "protocolo": "redirect-to-https"
+    },
+    {
+      "patron": "Default (*)",
+      "cachePolicy": "Managed-CachingOptimized",
+      "comprimir": true,
+      "protocolo": "redirect-to-https",
+      "funcionViewerRequest": "deploy/cloudfront-function.js"
+    }
+  ],
+  "respuestasDeError": [
+    { "codigoOrigen": 403, "pagina": "/404.html", "codigoRespuesta": 404, "ttlSegundos": 60 },
+    { "codigoOrigen": 404, "pagina": "/404.html", "codigoRespuesta": 404, "ttlSegundos": 60 }
+  ],
+  "responseHeadersPolicy": {
+    "Name": "wiwis-seguridad",
+    "SecurityHeadersConfig": {
+      "StrictTransportSecurity": { "Override": true, "AccessControlMaxAgeSec": 31536000, "IncludeSubdomains": false, "Preload": false },
+      "ContentTypeOptions": { "Override": true },
+      "FrameOptions": { "Override": true, "FrameOption": "DENY" },
+      "ReferrerPolicy": { "Override": true, "ReferrerPolicy": "strict-origin-when-cross-origin" },
+      "ContentSecurityPolicy": {
+        "Override": true,
+        "ContentSecurityPolicy": "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      }
+    }
+  }
+}

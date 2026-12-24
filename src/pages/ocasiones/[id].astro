@@ -1,0 +1,8 @@
+---
+import Listado from '../../components/Listado.astro';
+import { ocasionesConProductos, productosVisibles } from '../../lib/catalogo.ts';
+
+export const getStaticPaths = () => ocasionesConProductos.map((o) => ({ params: { id: o.id }, props: o }));
+const { id, nombre, descripcion } = Astro.props;
+---
+<Listado titulo={nombre} descripcion={descripcion} actual={id} productos={productosVisibles.filter((p) => p.ocasiones.includes(id))} />

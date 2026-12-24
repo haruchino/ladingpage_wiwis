@@ -1,0 +1,7 @@
+---
+interface Props {
+  texto?: string;
+}
+const { texto = 'Pendiente' } = Astro.props;
+---
+<span class="pendiente">{texto}</span>

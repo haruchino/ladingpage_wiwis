@@ -1,0 +1,31 @@
+---
+import { sitio } from '../data/sitio.ts';
+import Pendiente from './Pendiente.astro';
+---
+<section class="franja" id="tiendas">
+  <div class="dos">
+    <div>
+      <h2>¿Tienes una tienda?</h2>
+      <p>Hoy vendemos directo a quien se las come. Más adelante tendremos galletas embolsadas para tiendas. Déjanos tus datos y te avisamos.</p>
+    </div>
+    <form id="form-tienda" class="campos" data-whatsapp={sitio.whatsapp}>
+      <div class="par">
+        <div><label for="tie-negocio">Nombre de la tienda</label><input id="tie-negocio" name="negocio" autocomplete="organization" maxlength="80" required /></div>
+        <div><label for="tie-distrito">Distrito</label><input id="tie-distrito" name="distrito" autocomplete="address-level2" maxlength="60" required /></div>
+      </div>
+      <div><label for="tie-contacto">Tu nombre</label><input id="tie-contacto" name="contacto" autocomplete="name" maxlength="60" required /></div>
+      <div><label for="tie-nota">Cuéntanos de tu tienda <small>Opcional</small></label><textarea id="tie-nota" name="nota" rows="2" maxlength="300"></textarea></div>
+      <div class="envio">
+        <button type="submit" class="boton" disabled={!sitio.whatsapp}>Avísenme por WhatsApp</button>
+        {!sitio.whatsapp && <Pendiente texto="Pendiente: número de WhatsApp" />}
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  section { background: var(--color-acento); }
+  p { max-width: 44ch; margin-top: 18px; font-size: 1.2rem; }
+  .par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px; }
+  .envio { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+</style>
